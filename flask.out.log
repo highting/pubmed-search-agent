@@ -1,0 +1,13 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+Turn 1: 1 sequences need generation. Generating with LLM...
+****************************************************************************************************
+<|begin_search_query|>lung cancer[MeSH Terms] AND ("diagnosis"[Title/Abstract] OR "treatment"[Title/Abstract])<|end_search_query|>
+****************************************************************************************************
+Generation complete. Processing outputs...
+Added pending search operation for query: lung cancer[MeSH Terms] AND ("diagnosis"[Title/Abstract] OR "treatment"[Title/Abstract])
+====================================================================================================
+====================================================================================================
+1 sequences have pending operations. Executing...
+Executed and cached search for query: lung cancer[MeSH Terms] AND ("diagnosis"[Title/Abstract] OR "treatment"[Title/Abstract])
+Turn 2: 1 sequences need generation. Generating with LLM...

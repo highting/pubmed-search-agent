@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高级人工智能大作业展示</title>
+    <style>
+        :root {
+            --ink:#17202a; --muted:#667085; --line:#d9e2ec; --paper:#fff; --page:#eef3f8;
+            --blue:#1769aa; --green:#238b45; --amber:#b56b00; --red:#b42318;
+            --shadow:0 10px 24px rgba(20,38,58,.10);
+        }
+        *{box-sizing:border-box}
+        body{margin:0;min-height:100vh;background:var(--page);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+        .app{display:grid;grid-template-columns:380px minmax(0,1fr);min-height:100vh}
+        .sidebar{background:#f8fbfd;border-right:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:18px;overflow:auto}
+        h1{margin:0;font-size:25px;line-height:1.25;letter-spacing:0}.subtitle{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.55}
+        label{display:block;margin-bottom:8px;font-size:14px;font-weight:700}
+        .checkline{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:600;color:var(--muted)}.checkline input{width:auto}
+        textarea,select,input{width:100%;border:1px solid #cbd5df;border-radius:8px;padding:11px 12px;font:inherit;background:var(--paper)}
+        textarea{min-height:150px;resize:vertical;line-height:1.55}
+        textarea:focus,select:focus,input:focus{outline:3px solid rgba(23,105,170,.16);border-color:var(--blue)}
+        .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:grid;grid-template-columns:1fr 44px;gap:10px}
+        button{border:0;border-radius:8px;min-height:42px;font:inherit;font-weight:700;cursor:pointer}.primary{background:var(--blue);color:white}.primary:disabled{background:#9fb4c8;cursor:wait}
+        .secondary{background:#e8eef5;color:var(--ink)}.icon-button{background:#e8eef5;color:var(--ink);font-size:18px}
+        .overview{display:grid;gap:8px}.metric{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.metric strong{font-size:21px}.metric span{color:var(--muted);font-size:13px}
+        .timeline{display:grid;gap:11px}.step{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:start;color:var(--muted);font-size:13px}.dot{width:12px;height:12px;border-radius:50%;margin-top:4px;background:#b6c5d4;box-shadow:0 0 0 4px rgba(182,197,212,.22)}.step.active{color:var(--ink)}.step.active .dot{background:var(--blue)}.step.done .dot{background:var(--green)}
+        .main{padding:24px;overflow:auto}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}.toolbar h2{margin:0;font-size:20px}.run-state{color:var(--muted);font-size:14px}
+        .grid{display:grid;grid-template-columns:repeat(3,minmax(260px,1fr));gap:16px;align-items:start}.grid.single{grid-template-columns:minmax(320px,760px)}
+        .panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);overflow:hidden;min-height:520px;display:flex;flex-direction:column}.panel.hidden{display:none}
+        .panel-head{padding:16px;border-bottom:1px solid var(--line);display:grid;gap:10px}.method-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.method-row h3{margin:0;font-size:16px}.badge{min-width:78px;text-align:center;border-radius:999px;padding:5px 9px;color:white;font-size:12px;font-weight:800}.direct .badge{background:var(--red)}.native .badge{background:var(--amber)}.agent .badge{background:var(--green)}
+        .status{min-height:20px;color:var(--muted);font-size:13px;line-height:1.45}.progress{width:100%;height:7px;border-radius:999px;background:#edf2f7;overflow:hidden}.bar{height:100%;width:0;background:var(--blue);transition:width .22s ease}.native .bar{background:var(--amber)}.agent .bar{background:var(--green)}
+        .sources{display:none;gap:7px;flex-wrap:wrap;padding:12px 16px 0}.source-chip{border:1px solid #cbd5df;border-radius:999px;padding:5px 8px;color:var(--muted);font-size:12px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+        .output{padding:16px;white-space:pre-wrap;line-height:1.62;font-size:14px;overflow:auto;flex:1}.placeholder{color:#98a2b3;font-style:italic}.error{color:var(--red);font-weight:700}.cursor::after{content:"";display:inline-block;width:8px;height:1em;margin-left:2px;background:currentColor;vertical-align:-2px;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+        .drawer{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px;max-height:260px;overflow:auto}.drawer h3{margin:0 0 10px;font-size:15px}.check,.session{border-top:1px solid var(--line);padding:9px 0;font-size:13px}.ok{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}.session button{margin-top:7px;min-height:30px;padding:0 10px}.detail{margin:10px 16px 0;padding:10px;border:1px solid var(--line);border-radius:8px;background:#f8fbfd;font-size:13px;line-height:1.5}.score{margin:10px 16px 0;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fffdf7;font-size:13px;line-height:1.5}.query-list{margin:10px 16px 0;padding:10px;border:1px solid var(--line);border-radius:8px;background:#f7fbff;font-size:13px;line-height:1.5}
+        @media(max-width:1100px){.app{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--line)}.grid,.grid.single{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div>
+            <h1>高级人工智能大作业展示</h1>
+            <p class="subtitle">PubMed 文献检索增强医学问答系统</p>
+        </div>
+        <div>
+            <label for="queryInput">问题</label>
+            <textarea id="queryInput">Analyse the relationship between cancer and obesity.</textarea>
+        </div>
+        <div>
+            <label for="modeSelect">运行模式</label>
+            <select id="modeSelect" onchange="applyModeLayout()">
+                <option value="all">对比模式：三种方法同时运行</option>
+                <option value="direct">快速回答：Direct</option>
+                <option value="native">循证回答：Native RAG</option>
+                <option value="agent">深度推理：Agent RAG</option>
+            </select>
+        </div>
+        <div class="row">
+            <div><label for="topK">Native 文献数</label><input id="topK" type="number" min="1" max="10" value="5"></div>
+            <div><label for="agentTopK">Agent 文献数</label><input id="agentTopK" type="number" min="1" max="10" value="6"></div>
+        </div>
+        <div class="row">
+            <div><label for="candidateCount">候选池数量</label><input id="candidateCount" type="number" min="5" max="100" value="30"></div>
+            <div><label for="minMatchScore">最低匹配分</label><input id="minMatchScore" type="number" min="0" max="10" step="0.5" value="0"></div>
+        </div>
+        <div class="row">
+            <div><label for="sortOrder">PubMed 排序</label><select id="sortOrder"><option value="relevance">相关度</option><option value="pub date">发表日期</option></select></div>
+            <div><label for="nativeUsePico">PICO Query</label><select id="nativeUsePico"><option value="true">启用</option><option value="false">关闭</option></select></div>
+        </div>
+        <label class="checkline"><input id="requirePmc" type="checkbox"> 只检索 PMC 可获取全文文献</label>
+        <div class="row">
+            <div><label for="searchLimit">Agent 搜索轮数</label><input id="searchLimit" type="number" min="1" max="10" value="5"></div>
+            <div><label for="maxTurn">Agent 最大轮次</label><input id="maxTurn" type="number" min="1" max="20" value="10"></div>
+        </div>
+        <div class="actions">
+            <button id="searchBtn" class="primary" onclick="runSearch()">开始分析</button>
+            <button id="stopBtn" class="icon-button" onclick="stopSearch()" title="停止" disabled>■</button>
+        </div>
+        <button class="secondary" onclick="runDoctor()">系统检测</button>
+        <div class="overview">
+            <div class="metric"><strong id="elapsed">0s</strong><span>运行时间</span></div>
+            <div class="metric"><strong id="sourceCount">0</strong><span>检索文献</span></div>
+            <div class="metric"><strong id="doneCount">0/3</strong><span>完成方法</span></div>
+        </div>
+        <div class="timeline">
+            <div id="step-direct" class="step"><span class="dot"></span><span>Direct generation</span></div>
+            <div id="step-search" class="step"><span class="dot"></span><span>PubMed search</span></div>
+            <div id="step-fetch" class="step"><span class="dot"></span><span>Full-text fetch</span></div>
+            <div id="step-synthesize" class="step"><span class="dot"></span><span>Evidence synthesis</span></div>
+            <div id="step-agent" class="step"><span class="dot"></span><span>Agentic loop</span></div>
+        </div>
+        <div class="drawer"><h3>系统检测</h3><div id="doctorBox">未检测</div></div>
+        <div class="drawer"><h3>历史会话</h3><button class="secondary" onclick="clearSessions()">清空历史</button><div id="sessionBox">暂无记录</div></div>
+    </aside>
+    <main class="main">
+        <div class="toolbar"><h2>推理结果</h2><div id="runState" class="run-state">待运行</div></div>
+        <section id="resultGrid" class="grid">
+            <article id="panel-direct" class="panel direct"><div class="panel-head"><div class="method-row"><h3>Direct Generation</h3><span class="badge">Method 1</span></div><div id="status-direct" class="status">等待输入</div><div class="progress"><div id="bar-direct" class="bar"></div></div></div><div id="sources-direct" class="sources"></div><div id="detail-direct" class="detail" style="display:none"></div><div id="score-direct" class="score" style="display:none"></div><div id="output-direct" class="output"><span class="placeholder">模型直接回答会显示在这里。</span></div></article>
+            <article id="panel-native" class="panel native"><div class="panel-head"><div class="method-row"><h3>Native RAG</h3><span class="badge">Method 2</span></div><div id="status-native" class="status">等待输入</div><div class="progress"><div id="bar-native" class="bar"></div></div></div><div id="queries-native" class="query-list" style="display:none"></div><div id="sources-native" class="sources"></div><div id="detail-native" class="detail" style="display:none"></div><div id="score-native" class="score" style="display:none"></div><div id="output-native" class="output"><span class="placeholder">检索文献后的综合回答会显示在这里。</span></div></article>
+            <article id="panel-agent" class="panel agent"><div class="panel-head"><div class="method-row"><h3>Agent RAG</h3><span class="badge">Method 3</span></div><div id="status-agent" class="status">等待输入</div><div class="progress"><div id="bar-agent" class="bar"></div></div></div><div id="queries-agent" class="query-list" style="display:none"></div><div id="sources-agent" class="sources"></div><div id="detail-agent" class="detail" style="display:none"></div><div id="score-agent" class="score" style="display:none"></div><div id="output-agent" class="output"><span class="placeholder">Search-o1 风格的推理过程会显示在这里。</span></div></article>
+        </section>
+    </main>
+</div>
+<script>
+const allMethods=["direct","native","agent"];let activeMethods=[...allMethods];const progressByStep={direct:35,search:20,fetch:45,synthesize:70,agent:35};let controllers=[],startedAt=0,timer=null,completed=0;let sourceStore={direct:[],native:[],agent:[]};let queryStore={native:[],agent:[]};let picoStore={};
+function $(id){return document.getElementById(id)}function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function setText(id,text){$(id).textContent=text}function setProgress(m,v){$(`bar-${m}`).style.width=`${Math.min(100,v)}%`}function markStep(s,state){const el=$(`step-${s}`);if(!el)return;el.classList.remove("active","done");if(state)el.classList.add(state)}
+function selectedMethods(){const mode=$("modeSelect").value;return mode==="all"?[...allMethods]:[mode]}function applyModeLayout(){activeMethods=selectedMethods();allMethods.forEach(m=>$(`panel-${m}`).classList.toggle("hidden",!activeMethods.includes(m)));$("resultGrid").classList.toggle("single",activeMethods.length===1);setText("doneCount",`0/${activeMethods.length}`)}
+function payload(query){return{query,top_k:Number($("topK").value),native_candidate_count:Number($("candidateCount").value),native_min_match_score:Number($("minMatchScore").value),native_sort_order:$("sortOrder").value,native_require_pmc:$("requirePmc").checked,native_use_pico:$("nativeUsePico").value==="true",agent_top_k:Number($("agentTopK").value),agent_search_limit:Number($("searchLimit").value),agent_max_turn:Number($("maxTurn").value)}}
+function resetUi(){completed=0;sourceStore={direct:[],native:[],agent:[]};queryStore={native:[],agent:[]};picoStore={};activeMethods=selectedMethods();setText("doneCount",`0/${activeMethods.length}`);setText("sourceCount","0");allMethods.forEach(m=>{setText(`status-${m}`,activeMethods.includes(m)?"排队中":"未运行");setProgress(m,0);const out=$(`output-${m}`);out.classList.toggle("cursor",activeMethods.includes(m));out.textContent=activeMethods.includes(m)?"":"";const src=$(`sources-${m}`);src.style.display="none";src.innerHTML="";const detail=$(`detail-${m}`);detail.style.display="none";detail.innerHTML="";const score=$(`score-${m}`);score.style.display="none";score.innerHTML=""});["native","agent"].forEach(m=>{const q=$(`queries-${m}`);q.style.display="none";q.innerHTML=""});["direct","search","fetch","synthesize","agent"].forEach(s=>markStep(s,""));applyModeLayout()}
+function updateTimer(){setText("elapsed",`${Math.floor((Date.now()-startedAt)/1000)}s`)}function stopSearch(){controllers.forEach(c=>c.abort());controllers=[];clearInterval(timer);timer=null;$("searchBtn").disabled=false;$("stopBtn").disabled=true;setText("runState","已停止");allMethods.forEach(m=>$(`output-${m}`).classList.remove("cursor"))}
+function appendToken(m,t){const out=$(`output-${m}`);out.textContent+=t;out.scrollTop=out.scrollHeight}
+function renderSources(m,items){sourceStore[m]=items;const src=$(`sources-${m}`);src.innerHTML="";items.forEach((item,index)=>{const chip=document.createElement("button");chip.className="source-chip";chip.title=item.match_reason||item.title||item.pmid||"";const score=item.match_score!=null?` ${item.match_score}/10`:"";chip.textContent=item.pmid?`PMID ${item.pmid}${score}`:(item.title||"source");chip.onclick=()=>showSourceDetail(m,index);src.appendChild(chip)});src.style.display=items.length?"flex":"none"}
+function showSourceDetail(m,index){const item=sourceStore[m][index];if(!item)return;const date=item.date?Object.values(item.date).filter(Boolean).join(" "):"";const pmid=item.pmid||"";const pico=item.pico_matches?Object.entries(item.pico_matches).map(([k,v])=>`${k}: ${Array.isArray(v)?v.join(", "):v}`).join("; "):"";const mesh=(item.mesh_terms||[]).slice(0,6).join(", ");const types=(item.publication_types||[]).slice(0,4).join(", ");$(`detail-${m}`).style.display="block";$(`detail-${m}`).innerHTML=`<b>${esc(item.title||"Untitled")}</b><br>PMID：${esc(pmid)} ${date?`<br>发表日期：${esc(date)}`:""}${item.journal?`<br>期刊：${esc(item.journal)}`:""}${item.match_score!=null?`<br>匹配分：${esc(item.match_score)}/10`:""}${item.match_reason?`<br>匹配原因：${esc(item.match_reason)}`:""}${pico?`<br>PICO 命中：${esc(pico)}`:""}${mesh?`<br>MeSH 主题词：${esc(mesh)}`:""}${types?`<br>文献类型：${esc(types)}`:""}<br>${pmid?`<a href="https://pubmed.ncbi.nlm.nih.gov/${esc(pmid)}/" target="_blank">打开 PubMed</a>`:""}`;}
+function renderScore(m,score){const box=$(`score-${m}`);box.style.display="block";box.innerHTML=`<b>答案质量评分</b><br>综合：${score.overall}/5 | 准确性：${score.accuracy}/5 | 证据使用：${score.evidence}/5 | 完整性：${score.completeness}/5 | 医学安全：${score.safety}/5<br>${esc(score.comment||"")}`}
+function renderNativeQuery(data){queryStore.native=[data.query].filter(Boolean);picoStore=data.pico||{};const labels={population:"研究对象",intervention:"干预/暴露因素",comparison:"对照",outcome:"关注结局",query_focus:"检索重点"};const picoRows=Object.entries(labels).map(([key,label])=>{const value=picoStore[key];return value?`<div><b>${label}：</b>${esc(value)}</div>`:""}).join("");const summary=[];if(picoStore.population)summary.push(`研究对象是“${picoStore.population}”`);if(picoStore.intervention)summary.push(`关注因素是“${picoStore.intervention}”`);if(picoStore.comparison)summary.push(`对照是“${picoStore.comparison}”`);if(picoStore.outcome)summary.push(`结局是“${picoStore.outcome}”`);const readable=summary.length?summary.join("，")+"。":"未启用或未识别出明确 PICO，直接使用原问题检索。";$("queries-native").style.display="block";$("queries-native").innerHTML=`<b>检索意图解释</b><br>${esc(readable)}${picoRows?`<br><br>${picoRows}`:""}<br><br><b>PubMed 原始检索式</b><br><span style="color:var(--muted)">${esc(data.query||"")}</span>`}
+function renderAgentQuery(detail){const prefix="Searching PubMed for: ";if(!detail.startsWith(prefix))return;const q=detail.slice(prefix.length);queryStore.agent.push(q);$("queries-agent").style.display="block";$("queries-agent").innerHTML="<b>Agent 检索 Query</b><br>"+queryStore.agent.map((x,i)=>`${i+1}. ${esc(x)}`).join("<br>")}
+function handleEvent(m,event,data){if(event==="stage"){setText(`status-${m}`,`${data.label}: ${data.detail}`);setProgress(m,progressByStep[data.step]||25);markStep(data.step,"active");if(m==="agent")renderAgentQuery(data.detail||"")}if(event==="query"&&m==="native"){renderNativeQuery(data)}if(event==="sources"){setText("sourceCount",String(data.count||0));renderSources(m,data.items||[]);setProgress(m,55);markStep("search","done");markStep("fetch","active")}if(event==="score"){renderScore(m,data)}if(event==="token"){appendToken(m,data.text||"");setProgress(m,m==="native"?88:m==="agent"?70:75)}if(event==="done"){completeMethod(m)}if(event==="error"){const out=$(`output-${m}`);out.classList.remove("cursor");out.innerHTML=`<span class="error">${data.message}</span>`;setText(`status-${m}`,"出错");completeMethod(m)}}
+function completeMethod(m){$(`output-${m}`).classList.remove("cursor");setText(`status-${m}`,"完成");setProgress(m,100);completed+=1;setText("doneCount",`${completed}/${activeMethods.length}`);if(m==="direct")markStep("direct","done");if(m==="native"){markStep("fetch","done");markStep("synthesize","done")}if(m==="agent")markStep("agent","done");if(completed===activeMethods.length){clearInterval(timer);timer=null;setText("runState","全部完成");$("searchBtn").disabled=false;$("stopBtn").disabled=true;loadSessions()}}
+async function streamMethod(m,query){const controller=new AbortController();controllers.push(controller);const response=await fetch(`/api/stream/${m}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload(query)),signal:controller.signal});if(!response.ok||!response.body)throw new Error(`HTTP ${response.status}`);const reader=response.body.getReader();const decoder=new TextDecoder();let buffer="";while(true){const {value,done}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});const parts=buffer.split("\n\n");buffer=parts.pop()||"";for(const part of parts){let event="message",data="";part.split("\n").forEach(line=>{if(line.startsWith("event: "))event=line.slice(7);if(line.startsWith("data: "))data+=line.slice(6)});if(data)handleEvent(m,event,JSON.parse(data))}}}
+async function runSearch(){const query=$("queryInput").value.trim();if(!query)return;stopSearch();resetUi();controllers=[];startedAt=Date.now();timer=setInterval(updateTimer,500);updateTimer();setText("runState","运行中");$("searchBtn").disabled=true;$("stopBtn").disabled=false;activeMethods.forEach(m=>streamMethod(m,query).catch(e=>{if(e.name==="AbortError")return;handleEvent(m,"error",{message:e.message})}))}
+async function runDoctor(){const box=$("doctorBox");box.textContent="检测中...";try{const data=await (await fetch("/api/health")).json();box.innerHTML=data.checks.map(c=>`<div class="check"><span class="${c.ok?"ok":"bad"}">${c.ok?"OK":"FAIL"}</span> ${c.name}<br><span>${c.detail}</span></div>`).join("")}catch(e){box.innerHTML=`<span class="bad">${e.message}</span>`}}
+async function loadSessions(){try{const data=await (await fetch("/api/sessions")).json();const box=$("sessionBox");if(!data.sessions.length){box.textContent="暂无记录";return}box.innerHTML=data.sessions.slice(0,8).map(s=>`<div class="session"><b>${s.mode}</b> ${s.created_at}<br>${s.query}<br><button onclick='restoreSession(${JSON.stringify(s.id)})'>恢复</button> <button onclick='exportSession(${JSON.stringify(s.id)})'>导出</button></div>`).join("");window.__sessions=data.sessions}catch(e){}}
+async function clearSessions(){if(!confirm("确认清空全部历史会话？"))return;await fetch("/api/sessions",{method:"DELETE"});window.__sessions=[];$("sessionBox").textContent="暂无记录"}
+function exportSession(id){window.open(`/api/sessions/${id}/report.md`,"_blank")}
+function restoreSession(id){const s=(window.__sessions||[]).find(x=>x.id===id);if(!s)return;const meta=s.meta||{};$("queryInput").value=s.query;$("modeSelect").value=s.mode;if(meta.top_k)$("topK").value=meta.top_k;if(meta.native_candidate_count)$("candidateCount").value=meta.native_candidate_count;if(meta.native_min_match_score!=null)$("minMatchScore").value=meta.native_min_match_score;if(meta.native_sort_order)$("sortOrder").value=meta.native_sort_order;if(meta.native_require_pmc!=null)$("requirePmc").checked=!!meta.native_require_pmc;if(meta.native_use_pico!=null)$("nativeUsePico").value=meta.native_use_pico?"true":"false";if(meta.agent_top_k)$("agentTopK").value=meta.agent_top_k;if(meta.agent_search_limit)$("searchLimit").value=meta.agent_search_limit;if(meta.agent_max_turn)$("maxTurn").value=meta.agent_max_turn;applyModeLayout();resetUi();const out=$(`output-${s.mode}`);out.textContent=s.output||"";if(meta.score)renderScore(s.mode,meta.score);if(meta.sources)renderSources(s.mode,meta.sources);if(meta.search_queries&&s.mode==="agent"){$("queries-agent").style.display="block";$("queries-agent").innerHTML="<b>Agent 检索 Query</b><br>"+meta.search_queries.map((x,i)=>`${i+1}. ${esc(x)}`).join("<br>")}if(meta.search_queries&&s.mode==="native")renderNativeQuery({query:meta.search_queries[0]||"",pico:meta.pico||{}});setText(`status-${s.mode}`,"历史记录")}
+applyModeLayout();loadSessions();
+</script>
+</body>
+</html>

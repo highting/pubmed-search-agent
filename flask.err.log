@@ -1,0 +1,95 @@
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug:127.0.0.1 - - [04/May/2026 01:09:09] "GET / HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [04/May/2026 01:09:31] "GET / HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [04/May/2026 01:10:28] "GET / HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [04/May/2026 01:10:28] "GET /api/sessions HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [04/May/2026 01:10:46] "POST /api/stream/direct HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [04/May/2026 01:10:46] "POST /api/stream/native HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [04/May/2026 01:10:46] "POST /api/stream/agent HTTP/1.1" 200 -
+INFO:langchain_openai.chat_models._client_utils:langchain-openai detected system proxy configuration and no explicit `http_socket_options` / `http_client` / `http_async_client` / `openai_proxy`; skipping the custom `httpx` transport so httpx's env-proxy auto-detection applies. Pass `http_socket_options=[...]` to opt back into kernel-level TCP keepalive tuning on top of the env proxy.
+INFO:httpx:HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:pubmed-search:PubMed search initialized with email: pubmed-agent@example.com, tool: retrieve_tool
+INFO:pubmed-search:Searching PubMed with query: ("lung cancer"[Title/Abstract] OR "lung cancer"[MeSH Terms])
+INFO:pubmed-search:Total results found: 247190
+INFO:pubmed-search:Found 30 articles
+INFO:pubmed-search:Fetching details for PMID 29700092
+INFO:pubmed-search:Fetching details for PMID 38575317
+INFO:pubmed-search:PubMed search initialized with email: pubmed-agent@example.com, tool: retrieve_tool
+INFO:pubmed-search:Searching PubMed with query: ("lung"[Title/Abstract] OR "lung"[MeSH Terms]) AND ("cancer"[Title/Abstract] OR "cancer"[MeSH Terms]) AND ("mesh"[Title/Abstract] OR "mesh"[MeSH Terms]) AND ("terms"[Title/Abstract] OR "terms"[MeSH Terms]) AND ("diagnosis"[Title/Abstract] OR "diagnosis"[MeSH Terms])
+INFO:pubmed-search:Fetching details for PMID 37236329
+INFO:pubmed-search:Total results found: 23
+INFO:pubmed-search:Found 23 articles
+INFO:pubmed-search:Fetching details for PMID 39017760
+INFO:pubmed-search:Fetching details for PMID 36036470
+INFO:pubmed-search:Fetching details for PMID 24347594
+INFO:pubmed-search:Fetching details for PMID 36944495
+INFO:pubmed-search:Fetching details for PMID 35946536
+INFO:pubmed-search:Fetching details for PMID 37084317
+INFO:pubmed-search:Fetching details for PMID 32113886
+INFO:pubmed-search:Fetching details for PMID 38983154
+INFO:pubmed-search:Fetching details for PMID 34881185
+INFO:pubmed-search:Fetching details for PMID 34549303
+INFO:pubmed-search:Fetching details for PMID 36608623
+INFO:pubmed-search:Fetching details for PMID 33305886
+INFO:pubmed-search:Fetching details for PMID 27780786
+INFO:pubmed-search:Fetching details for PMID 38402124
+INFO:pubmed-search:Fetching details for PMID 27103348
+INFO:pubmed-search:Fetching details for PMID 39118944
+INFO:pubmed-search:Fetching details for PMID 33138907
+INFO:pubmed-search:Fetching details for PMID 38402510
+INFO:pubmed-search:Fetching details for PMID 12226051
+INFO:pubmed-search:Fetching details for PMID 33712391
+INFO:pubmed-search:Fetching details for PMID 40004963
+INFO:pubmed-search:Fetching details for PMID 34353452
+INFO:pubmed-search:Fetching details for PMID 37806738
+INFO:pubmed-search:Fetching details for PMID 33414053
+INFO:pubmed-search:Fetching details for PMID 30798254
+INFO:pubmed-search:Fetching details for PMID 34865190
+INFO:pubmed-search:Fetching details for PMID 34801193
+INFO:pubmed-search:Fetching details for PMID 32530992
+INFO:httpx:HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:pubmed-search:Fetching details for PMID 23534594
+INFO:pubmed-search:Fetching details for PMID 37325585
+INFO:pubmed-search:Fetching details for PMID 11098244
+INFO:pubmed-search:Fetching details for PMID 35489228
+INFO:pubmed-search:Fetching details for PMID 37197553
+INFO:pubmed-search:Fetching details for PMID 10551200
+INFO:pubmed-search:Fetching details for PMID 41691118
+INFO:pubmed-search:Fetching details for PMID 38330129
+INFO:pubmed-search:Fetching details for PMID 36439462
+INFO:pubmed-search:Fetching details for PMID 26717416
+INFO:pubmed-search:Fetching details for PMID 36636418
+INFO:pubmed-search:Fetching details for PMID 31074314
+INFO:pubmed-search:Fetching details for PMID 33847617
+INFO:pubmed-search:Fetching details for PMID 31290993
+INFO:pubmed-search:Fetching details for PMID 34953709
+INFO:pubmed-search:Fetching details for PMID 10654153
+INFO:pubmed-search:Fetching details for PMID 31421901
+INFO:pubmed-search:Fetching details for PMID 32005435
+INFO:httpx:HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:pubmed-search:Fetching details for PMID 34154328
+INFO:pubmed-search:Fetching details for PMID 36915597
+INFO:pubmed-search:Fetching details for PMID 36755854
+INFO:pubmed-search:Fetching details for PMID 37197497
+INFO:pubmed-fetch:Fetching article 34953709
+INFO:pubmed-fetch:Fetching article 37806738
+INFO:pubmed-fetch:Fetching article 37236329
+INFO:pubmed-fetch:Fetching article 37325585
+Fetching URLs:   0%|          | 0/5 [00:00<?, ?it/s]INFO:pubmed-fetch:Fetching article 34801193
+Fetching URLs:  20%|██        | 1/5 [00:00<00:03,  1.29it/s]Fetching URLs:  40%|████      | 2/5 [00:00<00:01,  2.29it/s]INFO:pubmed-fetch:Found PMC ID PMC10266577, fetching full text
+Fetching URLs:  60%|██████    | 3/5 [00:01<00:00,  3.04it/s]Fetching URLs:  80%|████████  | 4/5 [00:01<00:00,  3.58it/s]Fetching URLs: 100%|██████████| 5/5 [00:02<00:00,  2.00it/s]Fetching URLs: 100%|██████████| 5/5 [00:02<00:00,  2.20it/s]
+INFO:httpx:HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:werkzeug:127.0.0.1 - - [04/May/2026 01:11:47] "GET /api/sessions HTTP/1.1" 200 -
+INFO:httpx:HTTP Request: POST https://api.deepseek.com/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:pubmed-search:PubMed search initialized with email: pubmed-agent@example.com, tool: retrieve_tool
+INFO:pubmed-search:Searching PubMed with query: cancer
+INFO:pubmed-search:Total results found: 5601683
+INFO:pubmed-search:Found 1 articles
+INFO:pubmed-search:Fetching details for PMID 27741350
+INFO:werkzeug:127.0.0.1 - - [04/May/2026 01:12:18] "GET /api/health HTTP/1.1" 200 -
